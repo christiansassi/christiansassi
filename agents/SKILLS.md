@@ -22,4 +22,3 @@
 - https://github.com/GoogleChrome/modern-web-guidance
 - https://github.com/vercel-labs/agent-skills
 - https://github.com/jakubkrehel/skills
-- https://github.com/microsoft/playwright-cli
