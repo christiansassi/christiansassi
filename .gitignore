@@ -1,1 +1,5 @@
-/career/
+/assets/latex/
+
+# Cloudflare / Node
+.wrangler/
+node_modules/
