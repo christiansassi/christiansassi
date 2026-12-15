@@ -1,31 +1,42 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Christian Sassi</title>
-	<meta name="description" content="Christian Sassi — portfolio coming soon.">
-	<style>
-		:root { color-scheme: light dark; }
-		body {
-			margin: 0;
-			min-height: 100vh;
-			display: grid;
-			place-items: center;
-			font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-			background: Canvas;
-			color: CanvasText;
-		}
-		main { text-align: center; padding: 2rem; }
-		h1 { font-size: clamp(2rem, 6vw, 3.5rem); margin: 0 0 0.5rem; letter-spacing: -0.02em; }
-		p { margin: 0; opacity: 0.65; }
-		a { color: inherit; }
-	</style>
+	<meta name="description" content="Christian Sassi, Associate AI Security Researcher at Huawei.">
+	<meta name="theme-color" content="#050507">
+	<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+	<link rel="icon" href="assets/icons/favicon-96.png" type="image/png" sizes="96x96">
+	<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+	<link rel="preconnect" href="https://api.fontshare.com">
+	<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+	<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+	<link rel="stylesheet" href="assets/css/main.css">
+	<link rel="preload" href="assets/img/memoji.webp" as="image" type="image/webp">
 </head>
 <body>
-	<main>
-		<h1>Christian Sassi</h1>
-		<p>Portfolio coming soon · <a href="https://github.com/christiansassi">GitHub</a></p>
+	<canvas class="field" aria-hidden="true"></canvas>
+	<div class="field-dim" aria-hidden="true"></div>
+
+	<main class="hero">
+		<div class="portrait">
+			<img class="memoji" src="assets/img/memoji.webp" width="1200" height="1478" alt="Memoji of Christian Sassi working at a laptop">
+		</div>
+
+		<div class="intro">
+			<h1>Christian Sassi</h1>
+			<p class="role">Associate AI Security Researcher <span class="org">@ Huawei</span></p>
+
+			<ul class="links" aria-label="Profiles">
+				<li><a class="chip" href="https://www.linkedin.com/in/christian-sassi" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a></li>
+				<li><a class="chip" href="https://github.com/christiansassi" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c6.63 0 12 5.276 12 11.79-.001 5.067-3.29 9.567-8.175 11.187-.6.118-.825-.25-.825-.56 0-.398.015-1.665.015-3.242 0-1.105-.375-1.813-.81-2.181 2.67-.295 5.475-1.297 5.475-5.822 0-1.297-.465-2.344-1.23-3.169.12-.295.54-1.503-.12-3.125 0 0-1.005-.324-3.3 1.209a11.32 11.32 0 00-3-.398c-1.02 0-2.04.133-3 .398-2.295-1.518-3.3-1.209-3.3-1.209-.66 1.622-.24 2.83-.12 3.125-.765.825-1.23 1.887-1.23 3.169 0 4.51 2.79 5.527 5.46 5.822-.345.294-.66.81-.765 1.577-.69.31-2.415.81-3.495-.973-.225-.354-.9-1.223-1.845-1.209-1.005.015-.405.56.015.781.51.28 1.095 1.327 1.23 1.666.24.663 1.02 1.93 4.035 1.385 0 .988.015 1.916.015 2.196 0 .31-.225.664-.825.56C3.303 21.374-.003 16.867 0 11.791 0 5.276 5.37 0 12 0z"/></svg>GitHub</a></li>
+			</ul>
+		</div>
 	</main>
+
+	<script src="assets/js/validate.js"></script>
+	<script src="assets/js/field.js"></script>
+	<script src="assets/js/bunny.js"></script>
 </body>
 </html>

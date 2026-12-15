@@ -1,4 +1,10 @@
 /assets/latex/
+/assets/memoji/
+
+# Local agent tooling (skills, preview config)
+/.claude/
+/skills-lock.json
+/.vault/
 
 # Cloudflare / Node
 .wrangler/
