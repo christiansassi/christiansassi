@@ -6,7 +6,6 @@
 
 	--ground: #050507;
 	--ink: #f3efe6;
-	--ink-muted: rgba(243, 239, 230, 0.62);
 	--font-body: "Satoshi", system-ui, sans-serif;
 	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 	color-scheme: dark;
@@ -104,6 +103,7 @@ canvas.field {
 	-webkit-user-drag: none;
 }
 
+/* Soft black shadows under the title and role. They disappear against the dark ground and only show when a bright blob passes behind the text, keeping it readable. The role is small, so its shadow is set in pixels to stay wide enough. */
 .intro {
 	display: grid;
 	gap: 0.5rem;
@@ -115,6 +115,7 @@ h1 {
 	font-size: clamp(2.25rem, 5.5vw, 5.25rem);
 	line-height: 1;
 	letter-spacing: -0.03em;
+	text-shadow: 0 0.03em 0.1em rgba(0, 0, 0, 0.45), 0 0 0.6em rgba(0, 0, 0, 0.55), 0 0 1.6em rgba(0, 0, 0, 0.45);
 }
 
 .role {
@@ -123,12 +124,11 @@ h1 {
 	font-size: clamp(1rem, 1.8vw, 1.3125rem);
 	line-height: 1.45;
 	letter-spacing: -0.005em;
-	color: var(--ink-muted);
 	text-wrap: balance;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 0 14px rgba(0, 0, 0, 0.65), 0 0 38px rgba(0, 0, 0, 0.5), 0 0 70px rgba(0, 0, 0, 0.35);
 }
 
 .role .org {
-	color: var(--ink);
 	white-space: nowrap;
 }
 
