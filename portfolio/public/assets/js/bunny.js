@@ -27,19 +27,12 @@ const CONSOLE_STYLE = "font-family: ui-monospace, Menlo, Consolas, monospace; fo
  * @returns {string} The centered block, joined with newlines.
  */
 function centerBlock(lines, blockWidth, width) {
-	if (!Array.isArray(lines) || lines.some((line) => typeof line !== "string")) {
-		throw new TypeError("lines must be an array of strings");
-	}
-
-	if (!Number.isInteger(blockWidth) || !Number.isInteger(width)) {
-		throw new TypeError("blockWidth and width must be integers");
-	}
-
-	if (blockWidth < 0 || width < 0) {
-		throw new RangeError("blockWidth and width must not be negative");
-	}
+	expectStrings(lines, "lines");
+	expectInteger(blockWidth, 0, "blockWidth");
+	expectInteger(width, 0, "width");
 
 	const pad = " ".repeat(Math.max(0, Math.floor((width - blockWidth) / 2)));
+
 	return lines.map((line) => pad + line).join("\n");
 }
 
@@ -50,6 +43,7 @@ function centerBlock(lines, blockWidth, width) {
  */
 function greetConsole() {
 	const bunny = centerBlock(BUNNY, BUNNY_WIDTH, BUNNY_LINE.length);
+
 	console.log(`%c\n${bunny}\n\n${BUNNY_LINE}\n`, CONSOLE_STYLE);
 }
 

@@ -1,4 +1,4 @@
-/* Landing page: Tech Feed field background under a dimming layer, Memoji, name and role. */
+/* Landing page: animated field background under a dimming layer, Memoji, name, role and profile chips. */
 
 :root {
 	/* Strength of the dark layer over the background: 0 shows the field as in Tech Feed, 1 hides it. */
@@ -94,7 +94,7 @@ canvas.field {
 	pointer-events: none;
 }
 
-/* The Memoji is cut off at the bottom, so its lower part fades into the patch and the name sits in the fade. */
+/* The Memoji is cut off at the bottom, so its lower part fades into the silhouette and the name sits in the fade. */
 .memoji {
 	display: block;
 	width: 100%;
@@ -102,7 +102,6 @@ canvas.field {
 	-webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
 	mask-image: linear-gradient(to bottom, #000 74%, transparent 100%);
 	-webkit-user-drag: none;
-	user-select: none;
 }
 
 .intro {
@@ -133,7 +132,7 @@ h1 {
 	white-space: nowrap;
 }
 
-/* Profile chips under the role: flat outlined pills that fill with the ink color on hover, with no lift or shadow. */
+/* Profile chips under the role: flat outlined rounded rectangles that fill with the ink color on hover, with no lift or shadow. */
 
 .links {
 	display: flex;

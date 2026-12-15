@@ -34,3 +34,52 @@ function expectText(value, name) {
 		throw new RangeError(`${name} must not be empty`);
 	}
 }
+
+/**
+ * Throw unless the value is an array whose items are all strings.
+ *
+ * @param {*} value Value to check.
+ * @param {string} name Argument name used in the error message.
+ * @returns {void}
+ */
+function expectStrings(value, name) {
+	if (!Array.isArray(value) || value.some((item) => typeof item !== "string")) {
+		throw new TypeError(`${name} must be an array of strings`);
+	}
+}
+
+/**
+ * Throw unless the value is an integer greater than or equal to a minimum.
+ *
+ * @param {*} value Value to check.
+ * @param {number} min Smallest allowed value.
+ * @param {string} name Argument name used in the error message.
+ * @returns {void}
+ */
+function expectInteger(value, min, name) {
+	if (!Number.isInteger(value)) {
+		throw new TypeError(`${name} must be an integer`);
+	}
+
+	if (value < min) {
+		throw new RangeError(`${name} must be at least ${min}`);
+	}
+}
+
+/**
+ * Throw unless the value is a number contained in a list of allowed values.
+ *
+ * @param {*} value Value to check.
+ * @param {number[]} allowed Values the argument may take.
+ * @param {string} name Argument name used in the error message.
+ * @returns {void}
+ */
+function expectOneOf(value, allowed, name) {
+	if (typeof value !== "number") {
+		throw new TypeError(`${name} must be a number`);
+	}
+
+	if (!allowed.includes(value)) {
+		throw new RangeError(`${name} must be one of ${allowed.join(", ")}`);
+	}
+}

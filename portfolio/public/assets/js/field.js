@@ -1,11 +1,11 @@
 /**
  * Background of the landing page: a WebGL fragment shader of slow, wobbling
  * blobs mapped to the prism heat palette with a film grain on top. The render
- * loop, palette and grain are ported from tech-feed (site/assets/landing.js);
- * the field function is a variant of its "culture" field (site/assets/field.js). The page darkens the canvas
- * with a separate CSS layer, so the strength is set in main.css, not here.
- * Rendering pauses while the tab is hidden, and a single still frame is drawn
- * when the visitor prefers reduced motion.
+ * loop, palette and grain are ported from Tech Feed, and the field function is
+ * a variant of its "culture" field. The page darkens the canvas with a separate
+ * CSS layer, so the strength is set in main.css, not here. Rendering pauses
+ * while the tab is hidden, and a single still frame is drawn when the visitor
+ * prefers reduced motion.
  */
 
 const RENDER_SCALE = 0.75;
@@ -27,7 +27,6 @@ precision highp float;
 
 uniform vec2 uRes;
 uniform float uTime;
-uniform float uBands;
 
 float hash12(vec2 p) {
 	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -81,7 +80,7 @@ vec3 prism(float t) {
 
 /* Lava lamp with soap-bubble outlines, derived from the Tech Feed "culture" field: the same slow drift, but fewer and larger blobs made of two big lobes. Now and then the lobes drift apart until the blob divides into two large pieces, then they come back together. Each outline ripples with a few angular waves at the blob's own rates, like a bubble wobbling after it leaves the wand. */
 const FIELD_GLSL = `
-float field(vec2 uv, vec2 p, float t) {
+float field(vec2 p, float t) {
 	float aspect = uRes.x / uRes.y;
 	float slow = t * 0.02;
 	float f = 0.0;
@@ -131,24 +130,17 @@ float field(vec2 uv, vec2 p, float t) {
 
 const MAIN_GLSL = `
 void main() {
-	vec2 uv = gl_FragCoord.xy / uRes;
 	vec2 p = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
 	float frame = floor(uTime * ${GRAIN_FPS.toFixed(1)});
 
-	float h = field(uv, p, uTime);
+	float h = field(p, uTime);
 
 	float calm = smoothstep(0.10, 0.70, length(p * vec2(0.85, 1.45)));
 	h *= mix(0.28, 1.0, calm);
 
 	float dither = hash12(gl_FragCoord.xy + frame * vec2(17.31, 41.77)) - 0.5;
-	float level = h + dither * 0.14;
+	vec3 color = prism(h + dither * 0.14);
 
-	if (uBands > 0.5) {
-		level = h + dither * (0.8 / uBands);
-		level = (floor(level * uBands) + 0.5) / uBands;
-	}
-
-	vec3 color = prism(level);
 	float grain = hash12(gl_FragCoord.xy * 1.37 + frame * vec2(91.7, 23.3)) - 0.5;
 	color += grain * 0.075;
 
@@ -160,15 +152,17 @@ void main() {
  * Compile one shader stage and return it, throwing with the GLSL log on failure.
  *
  * @param {WebGLRenderingContext} gl WebGL context.
- * @param {number} type gl.VERTEX_SHADER or gl.FRAGMENT_SHADER.
+ * @param {number} type Shader stage, gl.VERTEX_SHADER or gl.FRAGMENT_SHADER.
  * @param {string} source GLSL source code.
  * @returns {WebGLShader} Compiled shader.
  */
 function compileShader(gl, type, source) {
 	expectInstance(gl, WebGLRenderingContext, "gl");
+	expectOneOf(type, [gl.VERTEX_SHADER, gl.FRAGMENT_SHADER], "type");
 	expectText(source, "source");
 
 	const shader = gl.createShader(type);
+
 	gl.shaderSource(shader, source);
 	gl.compileShader(shader);
 
@@ -189,6 +183,7 @@ function createProgram(gl) {
 	expectInstance(gl, WebGLRenderingContext, "gl");
 
 	const program = gl.createProgram();
+
 	gl.attachShader(program, compileShader(gl, gl.VERTEX_SHADER, VERTEX_GLSL));
 	gl.attachShader(program, compileShader(gl, gl.FRAGMENT_SHADER, COMMON_GLSL + FIELD_GLSL + MAIN_GLSL));
 	gl.linkProgram(program);
@@ -204,7 +199,7 @@ function createProgram(gl) {
  * Start rendering the animated field into a canvas and return a function that stops it.
  *
  * @param {HTMLCanvasElement} canvas Full-screen canvas behind the page content.
- * @returns {Function} Call it to stop the animation.
+ * @returns {() => void} Function that stops the animation and removes its listeners.
  */
 function startField(canvas) {
 	expectInstance(canvas, HTMLCanvasElement, "canvas");
@@ -219,16 +214,17 @@ function startField(canvas) {
 	gl.useProgram(program);
 
 	const buffer = gl.createBuffer();
+
 	gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
 	gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
 
 	const position = gl.getAttribLocation(program, "aPosition");
+
 	gl.enableVertexAttribArray(position);
 	gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
 
 	const uRes = gl.getUniformLocation(program, "uRes");
 	const uTime = gl.getUniformLocation(program, "uTime");
-	gl.uniform1f(gl.getUniformLocation(program, "uBands"), 0);
 
 	const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 	const seed = Math.random() * 1000;
@@ -337,6 +333,10 @@ function startField(canvas) {
  */
 function bootField() {
 	const canvas = document.querySelector("canvas.field");
+
+	if (!canvas) {
+		return;
+	}
 
 	try {
 		startField(canvas);
