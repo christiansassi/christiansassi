@@ -3,6 +3,9 @@
 	"compatibility_date": "2026-12-01",
 	"workers_dev": false,
 	"preview_urls": false,
+	"build": {
+		"command": "node -e \"const fs=require('fs');const root=fs.existsSync('portfolio')?'.':'..';fs.copyFileSync(root+'/resume/Christian_Sassi_Resume.pdf',root+'/portfolio/public/resume.pdf')\""
+	},
 	"assets": {
 		"directory": "./public",
 		"not_found_handling": "404-page"

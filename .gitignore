@@ -6,6 +6,9 @@
 /skills-lock.json
 /.vault/
 
+# Copied from /resume when the site is built
+/portfolio/public/resume.pdf
+
 # Cloudflare / Node
 .wrangler/
 node_modules/
