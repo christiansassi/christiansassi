@@ -207,6 +207,18 @@ h1 {
 	}
 }
 
+/* On narrow phones the chips get tighter padding and gaps, so the three of them stay on one row down to a width of 360px. */
+
+@media (max-width: 24rem) {
+	.links {
+		gap: 0.5rem;
+	}
+
+	.chip {
+		padding-inline: 0.625rem 0.75rem;
+	}
+}
+
 /* Quiet entrance: content rises a few pixels while it fades in, once. */
 
 .portrait,
