@@ -1,4 +1,4 @@
-/* Landing page: animated field background under a dimming layer, Memoji, name, role and profile chips. */
+/* Landing page: animated field background under a dimming layer, Memoji, name, role, place and link chips. */
 
 :root {
 	/* Strength of the dark layer over the background: 0 shows the field as in Tech Feed, 1 hides it. */
@@ -132,7 +132,29 @@ h1 {
 	white-space: nowrap;
 }
 
-/* Profile chips under the role: flat outlined rounded rectangles that fill with the ink color on hover, with no lift or shadow. */
+/* Place line under the role: a red pushpin drawn like the emoji, and the city, with the same shadow as the role. The pin's box is cropped to its shape, so the gap to the text is the same as the one inside the chips. */
+
+.place {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	margin: 0;
+	font-weight: 500;
+	font-size: clamp(0.875rem, 1.4vw, 1rem);
+	line-height: 1.45;
+	letter-spacing: 0.005em;
+	text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55), 0 0 14px rgba(0, 0, 0, 0.65), 0 0 38px rgba(0, 0, 0, 0.5), 0 0 70px rgba(0, 0, 0, 0.35);
+}
+
+.place svg {
+	width: 0.7em;
+	height: 1.15em;
+	flex: none;
+	filter: drop-shadow(0 0 6px rgba(0, 0, 0, 0.6));
+}
+
+/* Link chips under the place: flat outlined rounded rectangles that fill with the ink color on hover, with no lift or shadow. */
 
 .links {
 	display: flex;
