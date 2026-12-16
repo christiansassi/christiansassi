@@ -1,4 +1,4 @@
-/* Landing page: animated field background under a dimming layer, Memoji, name, role, place and link chips. */
+/* Landing page: animated field background under a dimming layer, Memoji, name, role, place, link chips and the launch cover shown while a link loads. */
 
 :root {
 	/* Strength of the dark layer over the background: 0 shows the field as in Tech Feed, 1 hides it. */
@@ -8,6 +8,11 @@
 	--ink: #f3efe6;
 	--font-body: "Satoshi", system-ui, sans-serif;
 	--ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+	/* Color of the launch cover, and the curve and time of its opening. */
+	--launch-surface: #000000;
+	--launch-ease: cubic-bezier(0.32, 0.72, 0, 1);
+	--launch-time: 0.5s;
 	color-scheme: dark;
 }
 
@@ -23,6 +28,12 @@ body {
 /* Safari on iOS takes the color of the areas under its bars from the root background. */
 html {
 	background-color: var(--ground);
+	transition: background-color var(--launch-time) var(--launch-ease);
+}
+
+/* While the launch cover is open those areas take its color, so the cover reads as the whole screen. */
+html.is-launching {
+	background-color: var(--launch-surface);
 }
 
 body {
@@ -232,6 +243,50 @@ h1 {
 	.chip {
 		padding-inline: 0.625rem 0.75rem;
 	}
+}
+
+/* Launch cover: opens from a chip to the whole viewport in flat black while the destination loads in the same tab. The script sets the chip's box. Once the cover is open, a copy of the chip's icon fades in at the center. Closing hides it at once and runs the same path back, and the cover fades out as it reaches the chip. */
+
+.launch {
+	position: fixed;
+	inset: 0;
+	z-index: 1;
+	background: var(--launch-surface);
+	color: var(--ink);
+	clip-path: inset(var(--launch-top) var(--launch-right) var(--launch-bottom) var(--launch-left) round var(--launch-radius));
+	opacity: 0;
+	visibility: hidden;
+	transition: clip-path var(--launch-time) var(--launch-ease), opacity 0.2s linear calc(var(--launch-time) - 0.2s), visibility 0s linear var(--launch-time);
+}
+
+.launch.is-open {
+	clip-path: inset(0 0 0 0 round 0px);
+	opacity: 1;
+	visibility: visible;
+	transition: clip-path var(--launch-time) var(--launch-ease), opacity 0.12s linear, visibility 0s;
+}
+
+.launch-mark {
+	position: absolute;
+	inset: 0;
+	width: 3rem;
+	height: 3rem;
+	margin: auto;
+	opacity: 0;
+	transform: scale(0.92);
+	transition: opacity 0.1s linear, transform 0s linear 0.1s;
+}
+
+.launch.is-open .launch-mark {
+	opacity: 1;
+	transform: scale(1);
+	transition: opacity 0.3s linear var(--launch-time), transform 0.5s var(--ease-out) var(--launch-time);
+}
+
+.launch-mark svg {
+	display: block;
+	width: 100%;
+	height: 100%;
 }
 
 /* Quiet entrance: content rises a few pixels while it fades in, once. */
