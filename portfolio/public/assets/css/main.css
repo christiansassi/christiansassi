@@ -20,6 +20,11 @@ body {
 	height: 100%;
 }
 
+/* Safari on iOS takes the color of the areas under its bars from the root background. */
+html {
+	background-color: var(--ground);
+}
+
 body {
 	margin: 0;
 	background: var(--ground);
@@ -54,6 +59,16 @@ canvas.field {
 	background: var(--ground);
 	opacity: var(--field-dim);
 	pointer-events: none;
+}
+
+/* Safari on iOS does not draw the canvas under its status bar and toolbar, and fills those areas with the flat ground color. There the field fades into that color at the top and bottom, so the blobs dissolve instead of ending at a hard edge. The query matches iOS browsers only. */
+
+@supports (-webkit-touch-callout: none) {
+	canvas.field {
+		--edge-fade: min(6rem, 12vh);
+		-webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--edge-fade), #000 calc(100% - var(--edge-fade)), transparent);
+		mask-image: linear-gradient(to bottom, transparent, #000 var(--edge-fade), #000 calc(100% - var(--edge-fade)), transparent);
+	}
 }
 
 /* Hero: Memoji and intro stacked in the middle of the viewport. */
